@@ -104,10 +104,10 @@ gradle/libs.versions.toml          # Centralized dependency & toolchain versions
 
 - Kotlin / JVM, Gradle (Kotlin DSL) with a version catalog
 - [readingbat-core](https://github.com/readingbat/readingbat-core) — the platform library (from Maven Central)
-- Kotlin's JSR-223 scripting runtime, which computes the Kotlin challenges' answers, is held at
-  2.4.10 by the `kotlin-scripting` catalog version while the project builds with a newer Kotlin.
-  From 2.4.20 the engine never releases a script's compiler environment (about 27 MB each), and
-  the challenge sweep runs out of heap; see `configureScripting()` in `build.gradle.kts`.
+- Kotlin's JSR-223 scripting runtime, which computes the Kotlin challenges' answers, comes from
+  readingbat-core at its Kotlin version. Kotlin 2.4.20 and 2.4.21 never released a script's compiler
+  environment, and the challenge sweep ran out of heap, so this repo held the runtime at 2.4.10 until
+  readingbat-core 3.7.0 moved it to 2.5.0.
 - Ktor test host + Kotest — challenge validation
 - detekt + kotlinter — static analysis and formatting
 

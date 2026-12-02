@@ -8,6 +8,17 @@ grouped by date and milestone rather than semantic version. The content tracks
 the [readingbat-core](https://github.com/readingbat/readingbat-core) platform, so
 many entries reflect dependency and toolchain upgrades.
 
+## [Unreleased]
+
+### Changed
+
+- Dropped the Kotlin scripting pin: the `kotlin-scripting` catalog version and `configureScripting()`,
+  which held the runtime scripting jars at `2.4.10`. readingbat-core 3.7.0 brings them at Kotlin
+  `2.5.0`, whose JSR-223 engine frees each script state again: on a 2 GB heap, `ContentTests`
+  levels off near 600 MB after GC on `2.5.0`, as on `2.4.10`, where `2.4.21` runs out of memory in
+  the Kotlin sweep. The Kotlin sweep is slower on `2.5.0`, about 17 s against 11 s
+- Upgraded dependencies: readingbat-core `3.5.0` → `3.7.0`, Kotlin `2.4.21` → `2.5.0`
+
 ## [1.2.0] - 2026-10-13
 
 Dependency upkeep, and the memory fix that the new Kotlin scripting runtime made
