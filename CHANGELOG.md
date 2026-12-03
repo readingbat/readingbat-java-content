@@ -8,6 +8,33 @@ grouped by date and milestone rather than semantic version. The content tracks
 the [readingbat-core](https://github.com/readingbat/readingbat-core) platform, so
 many entries reflect dependency and toolchain upgrades.
 
+## [Unreleased]
+
+## [1.3.0] - 2026-12-02
+
+Retires the Kotlin scripting pin that 1.2.0 introduced, now that the platform ships a
+scripting runtime that frees its memory. No challenge content changed.
+
+### Changed
+- Bumped `version` in `gradle.properties` to `1.3.0`.
+
+- Dropped the Kotlin scripting pin: the `kotlin-scripting` catalog version and `configureScripting()`,
+  which held the runtime scripting jars at `2.4.10`. readingbat-core 3.7.0 brings them at Kotlin
+  `2.5.0`, whose JSR-223 engine frees each script state again: on a 2 GB heap, `ContentTests`
+  levels off near 600 MB after GC on `2.5.0`, as on `2.4.10`, where `2.4.21` runs out of memory in
+  the Kotlin sweep. Under CI's default 512 MB test heap, the sweep peaks at 343 MB after GC. The
+  Kotlin sweep is slower on `2.5.0`, about 17 s against 11 s.
+
+- Upgraded dependencies: readingbat-core `3.5.0` → `3.7.0`, Kotlin `2.4.21` → `2.5.0`,
+  common-utils `5.1.1` → `5.5.0`, kotlin-logging `8.0.4` → `8.0.7`, Ktor `3.6.0` → `3.6.2`,
+  Kotest `6.2.5` → `6.2.7`, detekt `2.0.0-alpha.6` → `2.0.0-alpha.7`, and the Gradle versions
+  plugin `0.66.0` → `0.67.0`. kotlinter (`5.7.0`) and the JVM toolchain (**25**) are unchanged.
+
+- Upgraded the Gradle wrapper `9.8.1` → `9.9.3`. The wrapper scripts are unchanged.
+
+- `CLAUDE.md`, `README.md`, and `llms.txt` no longer describe the pin. They record why it
+  existed, and `CLAUDE.md` names `ContentTests` as the check for each new Kotlin version.
+
 ## [1.2.0] - 2026-10-13
 
 Dependency upkeep, and the memory fix that the new Kotlin scripting runtime made

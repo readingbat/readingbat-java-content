@@ -38,7 +38,6 @@ tasks.named("build") {
 }
 
 configureKotlin()
-configureScripting()
 configureDetekt()
 configureKotlinter()
 configureKtor()
@@ -58,28 +57,6 @@ fun Project.configureKotlin() {
   tasks.named<KotlinCompile>("compileKotlin") {
     compilerOptions {
       freeCompilerArgs.add("-Xreturn-value-checker=check")
-    }
-  }
-}
-
-fun Project.configureScripting() {
-  // Kotlin 2.4.20 and later leave each JSR-223 script state's compiler environment
-  // reachable (about 27 MB apiece) once the engine moves to a new one. readingbat-core
-  // resets its pooled engines after every Kotlin challenge it evaluates, so the
-  // ContentTests sweep exhausts any test heap. readingbat-core brings in the scripting
-  // jars at its own Kotlin version; this holds them at one that releases the state. Only
-  // the runtime classpaths are pinned: the compiler that builds this project is untouched.
-  val scriptingVersion = libs.versions.kotlin.scripting.get()
-  val compilerModules = setOf("kotlin-compiler-embeddable", "kotlin-daemon-embeddable", "kotlin-script-runtime")
-
-  configurations.matching { it.name in setOf("runtimeClasspath", "testRuntimeClasspath") }.configureEach {
-    resolutionStrategy.eachDependency {
-      if (requested.group == "org.jetbrains.kotlin" &&
-        (requested.name.startsWith("kotlin-scripting-") || requested.name in compilerModules)
-      ) {
-        useVersion(scriptingVersion)
-        because("Kotlin 2.4.20+ scripting retains every script state's compiler environment")
-      }
     }
   }
 }

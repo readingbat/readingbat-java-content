@@ -8,6 +8,28 @@ changes, see [CHANGELOG.md](CHANGELOG.md).
 
 ---
 
+## v1.3.0 (December 2026)
+
+The follow-up 1.2.0 promised: the Kotlin scripting pin is gone. 1.2.0 held the runtime
+scripting jars at Kotlin 2.4.10, because the 2.4.20 and 2.4.21 JSR-223 engines never
+disposed a script state's compiler environment and `ContentTests` ran out of heap in the
+Kotlin sweep. readingbat-core 3.7.0 moves the scripting runtime to Kotlin 2.5.0, whose
+engine releases each state again, so the `kotlin-scripting` catalog version and
+`configureScripting()` were removed and the runtime now comes from readingbat-core.
+
+The memory numbers bear it out. On a 2 GB heap the suite levels off near 600 MB after GC
+on 2.5.0, the same as it did on 2.4.10, where 2.4.21 ran out of memory. Under CI's default
+512 MB test heap the Kotlin sweep peaks at 343 MB after GC, so no heap setting was needed.
+The one cost is speed: the Kotlin sweep takes about 17 seconds on 2.5.0, against 11 on
+2.4.10. Since the scripting runtime now arrives at whatever Kotlin version readingbat-core
+uses, `ContentTests` is the check for every Kotlin upgrade; a leaking engine shows up as an
+`OutOfMemoryError` in the Kotlin sweep.
+
+The rest is routine upkeep. Dependencies: readingbat-core 3.7.0, Kotlin 2.5.0,
+common-utils 5.5.0, kotlin-logging 8.0.7, Ktor 3.6.2, Kotest 6.2.7, detekt 2.0.0-alpha.7,
+the versions plugin 0.67.0, and the Gradle wrapper 9.9.3. No challenge content changed in
+this release.
+
 ## v1.2.0 (October 2026)
 
 A dependency release that turned into a memory investigation. Moving to readingbat-core

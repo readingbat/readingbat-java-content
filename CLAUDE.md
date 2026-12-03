@@ -7,7 +7,7 @@ This is a **ReadingBat content repository** — it defines Java and Kotlin progr
 ## Conventions
 
 Record notable changes in `CHANGELOG.md` under an `[Unreleased]` heading; it becomes the
-next version's section at release time. Releases are tagged without a `v` prefix (`1.2.0`),
+next version's section at release time. Releases are tagged without a `v` prefix (`1.3.0`),
 and the version lives in `gradle.properties`.
 
 `.gitattributes` governs line endings: stored blobs are LF, `gradlew` stays LF, and
@@ -27,16 +27,14 @@ targets pass `--no-configuration-cache` for it.
 
 ## Dependencies
 
-Every version lives in `gradle/libs.versions.toml`. One is deliberately out of step:
-`kotlin-scripting` holds the runtime Kotlin scripting jars (`kotlin-scripting-*`,
-`kotlin-compiler-embeddable`, `kotlin-daemon-embeddable`, `kotlin-script-runtime`) at 2.4.10
-while `kotlin` moves on, and `configureScripting()` in `build.gradle.kts` applies it to
-`runtimeClasspath` and `testRuntimeClasspath` only. From Kotlin 2.4.20 the JSR-223 engine
-never disposes a script state's compiler environment (about 27 MB each), and readingbat-core
-starts a state for every Kotlin challenge, so without the pin `ContentTests` runs out of heap
-in the Kotlin sweep. Leave it in place when upgrading Kotlin. Remove it only after a Kotlin
-release fixes the engine or readingbat-core pins the jars itself, and confirm with
-`make clean tests`.
+Every version lives in `gradle/libs.versions.toml`. The Kotlin scripting runtime that computes
+the Kotlin challenges' answers comes from readingbat-core, at readingbat-core's Kotlin version;
+don't pin it here. The JSR-223 engine in Kotlin 2.4.20 and 2.4.21 never disposed a script
+state's compiler environment (about 27 MB each), and readingbat-core starts a state for every
+Kotlin challenge, so `ContentTests` ran out of heap in the Kotlin sweep. This repo held the jars
+at 2.4.10 until readingbat-core 3.7.0 moved them to 2.5.0, which frees the state. `ContentTests`
+is the check for each new Kotlin version: a leaking engine fails its Kotlin sweep with
+`OutOfMemoryError`.
 
 ## Testing
 
