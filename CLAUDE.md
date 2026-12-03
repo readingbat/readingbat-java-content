@@ -7,7 +7,7 @@ This is a **ReadingBat content repository** — it defines Java and Kotlin progr
 ## Conventions
 
 Record notable changes in `CHANGELOG.md` under an `[Unreleased]` heading; it becomes the
-next version's section at release time. Releases are tagged without a `v` prefix (`1.2.0`),
+next version's section at release time. Releases are tagged without a `v` prefix (`1.3.0`),
 and the version lives in `gradle.properties`.
 
 `.gitattributes` governs line endings: stored blobs are LF, `gradlew` stays LF, and
