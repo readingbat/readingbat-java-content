@@ -10,6 +10,10 @@ many entries reflect dependency and toolchain upgrades.
 
 ## [Unreleased]
 
+### Fixed
+
+- Test stderr now shows in the console. `testLogging` listed `STANDARD_ERROR` and then set `showStandardStreams = false`, which removes both stream events, so anything a test wrote to stderr reached only the JUnit XML report.
+
 ## [1.3.0] - 2026-12-02
 
 Retires the Kotlin scripting pin that 1.2.0 introduced, now that the platform ships a
