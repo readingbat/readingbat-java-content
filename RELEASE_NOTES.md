@@ -8,6 +8,23 @@ changes, see [CHANGELOG.md](CHANGELOG.md).
 
 ---
 
+## v1.4.0 (December 2026)
+
+A short upkeep release, led by a security fix in the platform. readingbat-core 3.8.0
+brings prometheus-proxy 4.11.0, a security release, and is built on common-utils 6.x.
+Since 6.x isn't binary compatible with 5.x, this repo's own `core-utils` dependency moves
+from 5.5.0 to 6.1.0 in the same step. Kotest 6.3.0 and Ktor 3.6.3 come along to match
+what readingbat-core 3.8.0 uses.
+
+One build fix ships with it: test stderr now shows in the console. `testLogging` listed
+`STANDARD_ERROR` and then set `showStandardStreams = false`, a setter that removes both
+stream events, so anything a test wrote to stderr reached only the JUnit XML report.
+Stdout stays hidden, as before, because it isn't listed.
+
+The lint tools moved forward too. kotlinter 6.0.0 brings ktlint 2.0.0, and detekt reaches
+2.0.0-alpha.8; both pass on the existing sources unchanged. The Gradle wrapper moves to
+9.9.4. No challenge content changed in this release.
+
 ## v1.3.0 (December 2026)
 
 The follow-up 1.2.0 promised: the Kotlin scripting pin is gone. 1.2.0 held the runtime

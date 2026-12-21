@@ -10,6 +10,23 @@ many entries reflect dependency and toolchain upgrades.
 
 ## [Unreleased]
 
+## [1.4.0] - 2026-12-20
+
+Moves to readingbat-core 3.8.0, whose prometheus-proxy 4.11.0 is a security release, and
+fixes the test log so stderr reaches the console. No challenge content changed.
+
+### Changed
+- Bumped `version` in `gradle.properties` to `1.4.0`.
+
+- Bumped `readingbat-core` / `readingbat-kotest` 3.7.0 → 3.8.0, whose prometheus-proxy 4.11.0 is a security release, and `core-utils` 5.5.0 → 6.1.0, the common-utils version readingbat-core 3.8.0 is built on: 6.x isn't binary compatible with 5.x, so the two move together. Kotest 6.2.7 → 6.3.0 and Ktor 3.6.2 → 3.6.3 match what readingbat-core 3.8.0 brings.
+
+- Upgraded the build tools: kotlinter `5.7.0` → `6.0.0`, which moves ktlint `1.8.0` → `2.0.0`,
+  and detekt `2.0.0-alpha.7` → `2.0.0-alpha.8`. Both pass on the existing sources with no
+  changes. Kotlin (`2.5.0`), kotlin-logging (`8.0.7`), the versions plugin (`0.67.0`), and the
+  JVM toolchain (**25**) are unchanged.
+
+- Upgraded the Gradle wrapper `9.9.3` → `9.9.4`. The wrapper jar and scripts are unchanged.
+
 ### Fixed
 
 - Test stderr now shows in the console. `testLogging` listed `STANDARD_ERROR` and then set `showStandardStreams = false`, which removes both stream events, so anything a test wrote to stderr reached only the JUnit XML report.
