@@ -8,6 +8,26 @@ changes, see [CHANGELOG.md](CHANGELOG.md).
 
 ---
 
+## v1.5.0 (December 2026)
+
+Another platform security update. readingbat-core 3.10.0 fixes a hole that every platform
+version since readingbat-core 1.3.0 had: a crafted link to a class summary could run script
+in the account of the teacher who opened it. Challenge pages are sturdier too. On a server
+that stores its content, a push that breaks a challenge no longer takes it off the site; the
+old version stays up until a push fixes it.
+
+The upgrade also takes in 3.9.0, which changed how this repository reaches students. A server
+with `contentCachingEnabled` and `dbmsEnabled` on, as readingbat-site is configured, now
+checks its content repos every 10 minutes by default and evaluates whatever changed in the
+background. A push to `master` here can be live within minutes, where it used to wait for
+the server to restart. Tags and GitHub releases play no part in that, so `make tests`
+belongs before the merge. `README.md`, `CLAUDE.md`, and `llms.txt` now say so.
+
+The build also sheds a dependency. This repo declared `core-utils` itself and had to move it
+in step with readingbat-core, as 1.4.0 did for common-utils 6.x. readingbat-core already
+brings it in at the right version, so the declaration is gone and there is one less version
+to keep matched. No challenge content changed in this release.
+
 ## v1.4.0 (December 2026)
 
 A short upkeep release, led by a security fix in the platform. readingbat-core 3.8.0

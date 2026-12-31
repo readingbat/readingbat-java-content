@@ -40,6 +40,11 @@ When running locally, challenge files are loaded directly from disk (via
 `FileSystemSource`), so edits are picked up on reload without a rebuild. Production
 builds load content from this GitHub repository instead.
 
+A push to `master` can go live without a release. A production server with
+`contentCachingEnabled` and `dbmsEnabled` on checks for changed content every 10 minutes by
+default, and serves the new version once it has evaluated the challenges that changed. Run
+`make tests` before merging.
+
 ## Challenge Structure
 
 Each challenge is a standalone source file with a `main()` that prints expected
@@ -103,7 +108,8 @@ gradle/libs.versions.toml          # Centralized dependency & toolchain versions
 ## Tech Stack
 
 - Kotlin / JVM, Gradle (Kotlin DSL) with a version catalog
-- [readingbat-core](https://github.com/readingbat/readingbat-core) — the platform library (from Maven Central)
+- [readingbat-core](https://github.com/readingbat/readingbat-core) — the platform library (from Maven Central).
+  It also brings in common-utils, the source of the `com.pambrose.common.util` imports.
 - Kotlin's JSR-223 scripting runtime, which computes the Kotlin challenges' answers, comes from
   readingbat-core at its Kotlin version. Kotlin 2.4.20 and 2.4.21 never released a script's compiler
   environment, and the challenge sweep ran out of heap, so this repo held the runtime at 2.4.10 until
