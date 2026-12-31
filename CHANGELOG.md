@@ -10,6 +10,30 @@ many entries reflect dependency and toolchain upgrades.
 
 ## [Unreleased]
 
+## [1.5.0] - 2026-12-31
+
+Moves to readingbat-core 3.10.0, a security release, and leaves the common-utils version to
+readingbat-core. No challenge content changed.
+
+### Changed
+- Bumped `version` in `gradle.properties` to `1.5.0`.
+
+- Upgraded readingbat-core and readingbat-kotest `3.8.0` → `3.10.0`. 3.10.0 is a security release:
+  in readingbat-core 1.3.0 through 3.9.0, a crafted link to a class summary could run script in the
+  account of the teacher who opened it. Since 3.9.0, a server with `contentCachingEnabled` and
+  `dbmsEnabled` on checks its content repos every 10 minutes by default, so a push to `master` here
+  can go live without a restart. Kotlin (`2.5.0`), Ktor (`3.6.3`), Kotest (`6.3.0`), the build
+  tools, and the JVM toolchain (**25**) are unchanged.
+
+- `README.md`, `CLAUDE.md`, and `llms.txt` describe how a push reaches a production server, and
+  where the `com.pambrose.common.util` classes come from.
+
+### Removed
+
+- The direct `core-utils` dependency and its `utils` catalog version. readingbat-core brings
+  core-utils in at the version it is built on (`6.2.0` for 3.10.0), so the two can no longer drift
+  apart. `Content.kt` and the Java challenges that import `ArrayUtils` still compile against it.
+
 ## [1.4.0] - 2026-12-20
 
 Moves to readingbat-core 3.8.0, whose prometheus-proxy 4.11.0 is a security release, and
